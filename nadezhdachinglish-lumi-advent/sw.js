@@ -1,0 +1,22 @@
+/* Generated with a content revision. No account or external service is used. */
+const VERSION='1227866b5b2b2d06',CACHE='lumi-offline-'+VERSION;
+const CORE=["app.js", "author-brand.css", "characters.css", "characters.js", "clothes-painter.js", "compact.css", "config.js", "early-content.js", "early-recorder.js", "finale-audio.js", "finale-days.css", "finale-days.js", "index.html", "later-art.js", "later-days.css", "later-days.js", "latest-review-tree.js", "latest-review-v3.css", "latest-review-v3.js", "lesson-review-pages.js", "lesson-review.css", "lesson-review.js", "monster-review.js", "offline.js", "playground-scene.js", "playground.css", "playground.js", "recorded-audio.js", "shapes.css", "shapes.js", "styles.css", "toys.css", "toys.js", "trial-art.js", "trials.css", "trials.js", "try-days.css", "try-days.js", "video-audit.js", "video-lessons.js", "winter-days.css", "winter-days.js", "assets/lumi-hero.png", "offline-manifest.json"];
+const root=new URL('./',self.location.href),local=p=>new URL(p,root).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE.map(p=>new Request(local(p),{cache:'reload'})));await self.skipWaiting();})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+async function fullCached(url){const c=await caches.open(CACHE),own=await c.match(url);if(own)return own;return caches.match(url);}
+async function rangeResponse(request,response){const range=request.headers.get('range');if(!range)return response;const body=await response.arrayBuffer(),size=body.byteLength,m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${size}`}});let start=m[1]?Number(m[1]):Math.max(0,size-Number(m[2])),end=m[1]?(m[2]?Math.min(Number(m[2]),size-1):size-1):size-1;if(start>size-1||start>end)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${size}`}});const headers=new Headers(response.headers);headers.set('Content-Range',`bytes ${start}-${end}/${size}`);headers.set('Content-Length',String(end-start+1));headers.set('Accept-Ranges','bytes');return new Response(body.slice(start,end+1),{status:206,headers});}
+self.addEventListener('fetch',e=>{const req=e.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;
+ e.respondWith((async()=>{const key=u.origin+u.pathname;
+  if(req.mode==='navigate'){try{const r=await fetch(req);if(r.ok)(await caches.open(CACHE)).put(key,r.clone());return r;}catch{return await fullCached(key)||await fullCached(local('index.html'))||new Response('Open the calendar online once to save it.',{status:503,headers:{'Content-Type':'text/plain'}});}}
+  const current=await caches.open(CACHE),hit=await current.match(key);if(hit)return rangeResponse(req,hit);
+  try{const response=await fetch(req);if(response.ok&&response.status===200&&!req.headers.has('range'))current.put(key,response.clone());return response;}catch{const old=await caches.match(key);if(old)return rangeResponse(req,old);throw Error('This file has not been saved offline yet.');}
+ })());
+});
+let saving=null;
+async function tell(source,payload){source?.postMessage(payload);}
+self.addEventListener('message',e=>{const type=e.data?.type;if(!['CACHE_ALL','CACHE_STATUS'].includes(type))return;e.waitUntil((async()=>{const c=await caches.open(CACHE),manifest=await (async()=>{const r=await c.match(local('offline-manifest.json'))||await fetch(local('offline-manifest.json'),{cache:'no-store'});return r.ok?r.json():null;})().catch(()=>null);if(!manifest||manifest.version!==VERSION){await tell(e.source,{type:'OFFLINE_ERROR'});return;}
+ if(type==='CACHE_STATUS'){const marker=await c.match(local('__offline-ready__'));await tell(e.source,{type:'OFFLINE_STATUS',ready:!!marker});return;}
+ if(saving)return;
+ saving=(async()=>{let done=0;try{for(const file of manifest.files){const url=local(file);let r=await c.match(url);if(!r){r=await fetch(url,{cache:'reload'});if(!r.ok||r.status!==200)throw Error('Download failed');await c.put(url,r);}done++;await tell(e.source,{type:'OFFLINE_PROGRESS',done,total:manifest.files.length});}await c.put(local('__offline-ready__'),new Response(VERSION));await tell(e.source,{type:'OFFLINE_READY'});for(const name of await caches.keys())if(name.startsWith('lumi-offline-')&&name!==CACHE)await caches.delete(name);}catch{await tell(e.source,{type:'OFFLINE_ERROR',done});}finally{saving=null;}})();await saving;
+})());});

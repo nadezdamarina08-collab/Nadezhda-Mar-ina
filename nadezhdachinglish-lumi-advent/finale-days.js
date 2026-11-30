@@ -7,12 +7,12 @@
  const number=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max?v:0;
  const colours={red:'#d95660',blue:'#77b8db',green:'#7bad7c',pink:'#e6a2be',white:'#fff3d6'};
  const shapes=['star','heart','circle'];
- const wishes={family:'My family',friends:'My friends',adventure:'New adventures',happy:'Happy days'};
+ const wishes={happiness:'Happiness',health:'Health',love:'Love',luck:'Luck',peace:'Peace',fun:'Fun'};
  const b=raw[29]||{},m=raw[30]||{},n=raw[31]||{};
  const state={
   29:{stage:['mix','roll','cut','bake','baking','decorate','packed'].includes(b.stage)?b.stage:'mix',mix:number(b.mix,8),roll:number(b.roll,6),cut:number(b.cut,3),shape:'star',colour:'red',icing:Array.from({length:3},(_,i)=>Object.hasOwn(colours,b.icing?.[i])?b.icing[i]:null),sprinkles:!!b.sprinkles,smile:!!b.smile,bakeUntil:Number(b.bakeUntil)||0},
   30:{found:number(m.found,3),joined:Array.from({length:3},(_,i)=>m.joined?.[i]===true),picked:null,opened:!!m.opened,star:!!m.star},
-  31:{tab:'snow',hits:number(n.hits,5),dances:number(n.dances,3),watched:false,wish:Object.hasOwn(wishes,n.wish)?n.wish:null,wishDone:!!n.wishDone,starPlaced:!!n.starPlaced}
+  31:{tab:'snow',hits:number(n.hits,5),dances:number(n.dances,3),watched:false,wish:Object.hasOwn(wishes,n.wish)?n.wish:null,wishDone:!!n.wishDone&&Object.hasOwn(wishes,n.wish),starPlaced:!!n.starPlaced}
  };
  let timer=null,gesture=null,dragKey=null,ignoreClickUntil=0,playing=false;
  const F=()=>state[U.day],save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}},B=(label,action,data='',cls='soft-button')=>U.B(label,'f-'+action,data,cls);
@@ -70,8 +70,8 @@
  function mystery(){const s=state[30],search=s.found<3,assemble=!search&&!s.joined.every(Boolean);let scene='',controls='',line=search?lines.mystery[s.found]:assemble?lines.key:!s.opened?lines.chest:lines.star;
   if(search){scene=[['chair',24,82,'Under the chair'],['box',24,82,'The blue box'],['table',79,65,'On the table']].filter((_,i)=>i===s.found).map(([key,x,y,label])=>`<button class="finale-search-spot" style="left:${x}%;top:${y}%" data-action="rv-f-search" data-key="${key}" aria-label="${label}"></button>`).join('')+'<div class="finale-flashlight"></div>';controls=`<div class="finale-key-collection">${[0,1,2].map(i=>`<span class="${i<s.found?'found':''}" aria-label="Key piece ${i+1}${i<s.found?', found':''}">${i<s.found?'✦':'?'}</span>`).join('')}</div>`;}
   else if(assemble){scene=`<div class="finale-key-puzzle">${[0,1,2].map(i=>`<button class="finale-key-slot ${s.joined[i]?'joined':''}" data-action="rv-f-key-slot" data-index="${i}" data-finale-slot="${i}" aria-label="Key space ${i+1}">${s.joined[i]?keyPiece(i):`<span style="opacity:.2">${keyPiece(i)}</span>`}</button>`).join('')}</div>`;controls=`<div class="finale-key-deck">${[2,0,1].filter(i=>!s.joined[i]).map(i=>B(keyPiece(i),'key-pick',`data-index="${i}" data-finale-key="${i}" draggable="true" aria-label="Key piece ${i+1}"`,s.picked===i?'selected':'')).join('')}</div>`;}
-  else {scene=`<button class="finale-chest" data-action="rv-f-open-chest" aria-label="Open the chest">${chest(s.opened)}</button>${s.opened?`<div class="finale-star-found">${goldStar()}</div>`:''}`;controls=s.opened?(s.star?'<p class="finale-earned">Magic star found!</p>':B('Take the star','take-star','','primary')):B('Use my key','open-chest','','primary');}
-  return U.columns(withLumi(scene,'finale-mystery'),side(search?'Find the missing key':assemble?'Make a key':s.opened?'A magic star!':'Open the chest',line,controls));
+  else {scene=`<button class="finale-chest" data-action="rv-f-open-chest" aria-label="Open the chest">${chest(s.opened)}</button>${s.opened?`<div class="finale-star-found">${goldStar()}</div>`:''}`;controls=s.opened?(s.star?'<p class="finale-earned">Magic star found!</p><p>Keep it safe! Use your star on Day 31 to light our New Year tree.</p><p>Press “I did it!” below. Then go back to your calendar.</p>':B('Take the star','take-star','','primary')):B('Use my key','open-chest','','primary');}
+  return `<div class="v3-mystery-steps"><span class="${s.found===3?'done':''}">1. Find three key pieces</span><span class="${s.opened?'done':''}">2. Open the chest</span><span class="${s.star?'done':''}">3. Take the magic star</span></div>`+U.columns(withLumi(scene,'finale-mystery'),side(search?'Find the missing key':assemble?'Make a key':s.opened?'A magic star!':'Open the chest',line,controls));
  }
  const targetPositions=[[18,25],[40,18],[65,28],[27,58],[65,62]],danceActions=['clap','jump','dance'];
  const sparks=()=>[state[31].hits===5,state[31].dances===3,state[31].wishDone];
@@ -84,16 +84,17 @@
   }else if(step==='dance'){
    title='Dance with Lumi';line=s.dances===3?'Great dancing! We have another little light!':lines.dance[s.dances];
    scene=`<div class="finale-dance-lumi ${s.watched&&s.dances<3?danceActions[s.dances]:''}"><img src="assets/finale/lumi-alpha.png" alt="Lumi">${s.watched&&s.dances===0?'<span class="finale-clap-hands" aria-hidden="true">✋<span>✋</span></span>':''}</div>`;
-   controls=s.dances===3?B('Make a wish','night-tab','data-tab="wish"','primary'):`<p>${s.dances} / 3</p>${B('Watch Lumi','watch','','primary')}${B('I did it!','danced',s.watched?'':'disabled')}`;
+   controls=s.dances===3?B('Make a wish','night-tab','data-tab="wish"','primary'):`<p>${s.dances} / 3 moves completed ${'✓'.repeat(s.dances)}</p><p>Watch Lumi, copy her move, then tap “I did it!”</p>${B('Watch Lumi','watch','','primary')}${B('I did it!','danced',s.watched?'':'disabled')}`;
   }else if(step==='wish'){
-   title='Make a wish';line=lines.wish;scene=`<div class="finale-work-label">${s.wishDone?E(wishes[s.wish]):'Make a wish…'}</div>`;
-   const pictures={family:U.art('family-mum'),friends:U.art('family-brother'),adventure:U.art('sleigh'),happy:U.art('mood-happy')};
+   title='Make a wish';line=lines.wish;scene=`<div class="finale-work-label">${s.wishDone?'I wish you '+E(wishes[s.wish].toLowerCase())+'!':'Make a wish…'}</div>`;
+   const pictures=Object.fromEntries(Object.keys(wishes).map((key,i)=>[key,window.LUMI_REVIEW_V3?.sprite('wishes',i)||U.art('star')])); if(s.wish)scene+=`<div class="v3-wish-flight" role="img" aria-label="${E(wishes[s.wish])}">${pictures[s.wish]}</div>`;
    controls=`<div class="finale-wishes">${Object.entries(wishes).map(([key,label])=>B(pictures[key]+`<span>${label}</span>`,'wish',`data-wish="${key}"`,s.wish===key?'selected':'')).join('')}</div>${B('This is my wish!','wish-done',s.wish?'':'disabled','primary')}`;
   }else {
    title='The magic star';line=s.starPlaced?lines.ready:lines.place;
    scene=`<button class="finale-tree-top ${s.starPlaced?'placed':''}" style="left:34.3%;top:21.8%" data-action="rv-f-place-star" data-finale-star-slot="true" aria-label="Put the star on the tree">${s.starPlaced?goldStar():''}</button>${s.starPlaced?'':`<button class="finale-magic-star" draggable="true" data-finale-star="true" data-action="rv-f-place-star" aria-label="The magic star">${goldStar()}</button>`}`;
    controls=s.starPlaced?'<p class="finale-completion-cue">Ready? Press “I did it!” below.</p>':B('Place the star','place-star','','primary');
   }
+  if(step==='dance')controls+=`<details class="v3-dance-video"><summary>Dance along with the video</summary><video controls playsinline preload="none" src="assets/media/review-v3/dance.mp4" style="width:100%;margin-top:12px"></video></details>`;
   if(all&&step!=='star')controls+=B('Put the star on the tree','night-tab','data-tab="star"','primary');
   return menu+U.columns(withLumi(scene,'finale-night'),side(title,line,controls));
  }
@@ -128,7 +129,7 @@
   else if(v==='count')U.speak(['One.','Two.','Three.','Four.','Five.']);
   else if(v==='watch'&&s.dances<3){s.watched=true;render();U.say(lines.dance[s.dances]);}
   else if(v==='danced'&&s.watched&&s.dances<3){s.dances++;s.watched=false;render();U.say(s.dances===3?'Great dancing! We have another little light!':'Great job!');}
-  else if(v==='wish'&&Object.hasOwn(wishes,data.wish)){s.wish=data.wish;s.wishDone=false;render();U.say(wishes[s.wish]);}
+  else if(v==='wish'&&Object.hasOwn(wishes,data.wish)){s.wish=data.wish;s.wishDone=false;render();U.say('I wish you '+wishes[s.wish].toLowerCase()+'!');}
   else if(v==='wish-done'&&s.wish){s.wishDone=true;render();U.say('What a lovely wish!');}
   else if(v==='place-star'&&sparks().every(Boolean)){s.starPlaced=true;finish();U.say(lines.ready);}
   else if(v==='replay'){const d=document.querySelector('#success-dialog');d.innerHTML=celebrationHTML();startCelebration();}

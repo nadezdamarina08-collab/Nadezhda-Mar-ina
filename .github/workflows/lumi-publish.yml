@@ -33,8 +33,8 @@ jobs:
           assert len(payload)==m['archive_bytes'] and hashlib.sha256(payload).hexdigest()==m['sha256']
           destination=(base/m['prefix']).resolve()
           assert destination.parent==base
-          if destination.exists():shutil.rmtree(destination)
-          destination.mkdir()
+          if m.get('mode')!='merge' and destination.exists():shutil.rmtree(destination)
+          destination.mkdir(exist_ok=True)
           with zipfile.ZipFile(io.BytesIO(payload)) as z:
               for name in z.namelist():
                   path=(destination/name).resolve()
@@ -56,4 +56,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
-

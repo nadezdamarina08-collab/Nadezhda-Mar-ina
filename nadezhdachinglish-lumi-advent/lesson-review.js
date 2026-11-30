@@ -119,7 +119,7 @@
   legacyRendering=true;try{b.render();}finally{legacyRendering=false;}const html=$('#app').innerHTML;
   return `<section class="review-legacy" data-review-legacy="${kind}">${html}</section>`;
  }
- function complete(value){if(window.LUMI_FINALE_DAYS?.supports(value))return window.LUMI_FINALE_DAYS.complete(value);return !!saved[value]||(value<=17?bases.tr:bases.nd).complete(value);}
+ function complete(value){if(window.LUMI_REVIEW_V3?.hasCompletion(value))return window.LUMI_REVIEW_V3.complete(value);if(window.LUMI_FINALE_DAYS?.supports(value))return window.LUMI_FINALE_DAYS.complete(value);return !!saved[value]||(value<=17?bases.tr:bases.nd).complete(value);}
  function check(key,target){if(S().correct)return;S().picked=key;S().correct=key===target;msg(S().correct);}
  const familyCards=action=>`<div class="review-gallery">${family.map(([k,n])=>card('family-'+k,n,action,`data-role="${k}"`,S().picked===k?(S().correct?'correct':'wrong'):'')).join('')}</div>`;
  function familyTask(clothes=false){const [role]=family[S().index%family.length],text=clothes?outfitClues[role]:familyLines[role];return columns(familyCards('family-answer'),`${lumi()}<p class="review-counter">${S().index+1} / ${family.length}</p>${B('🔊 Listen','family-listen','','question-button')}${isReader()?`<p class="review-target">${esc(text)}</p>`:''}${nextButton()}`);}
@@ -184,8 +184,8 @@
   copy.render=()=>{const n=baseDay[kind];if(nav[n]){day=n;hooks=baseHooks[kind];render();}else b.render();};
   copy.handle=(action,data,el)=>{const n=baseDay[kind];if(!baseHooks[kind]?.active())return false;if(nav[n]){day=n;hooks=baseHooks[kind];if(handle(action,data,el))return true;const result=b.handle(action,data,el);if(result)render();return result;}return b.handle(action,data,el);};
   copy.complete=n=>nav[n]?complete(Number(n)):b.complete(n);
-  copy.cancel=()=>{voiceToken++;window.LUMI_FINALE_DAYS?.cancel();b.cancel();};
-  copy.resetGame=()=>{voiceToken++;window.LUMI_FINALE_DAYS?.cancel();b.resetGame();};
+  copy.cancel=()=>{voiceToken++;window.LUMI_REVIEW_V3?.cancel();window.LUMI_FINALE_DAYS?.cancel();b.cancel();};
+  copy.resetGame=()=>{voiceToken++;window.LUMI_REVIEW_V3?.cancel();window.LUMI_FINALE_DAYS?.cancel();b.resetGame();};
   copy.award=n=>window.LUMI_FINALE_DAYS?.supports(n)?window.LUMI_FINALE_DAYS.award(n):b.award(n);
   return copy;
  }

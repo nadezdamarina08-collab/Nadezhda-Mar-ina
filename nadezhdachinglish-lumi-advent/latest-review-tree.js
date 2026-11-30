@@ -1,0 +1,12 @@
+(() => {
+ 'use strict';
+ const U=window.LUMI_REVIEW,{B,S,esc:E}=U,P=window.LUMI_REVIEW_PAGES;
+ U.decorationWords.push(['candycane','candy cane'],['tinsel','tinsel']);
+ const goal={bell:2,star:1,bauble:3,lights:1,bow:2,garland:1,candycane:2,tinsel:1};
+ const names={bell:'bells',star:'stars',bauble:'baubles',lights:'lights',bow:'bows',garland:'garlands',candycane:'candy canes',tinsel:'tinsel'};
+ function counts(){for(const k of Object.keys(goal))if(!Object.hasOwn(S().tree,k))S().tree[k]=0;return S().tree;}
+ function line(values=counts()){const words=['no','one','two','three','four','five','six'];const parts=Object.entries(values).filter(([,n])=>n>0).map(([k,n])=>['tinsel','lights'].includes(k)?names[k]:`${words[n]} ${n===1?U.decorationWords.find(x=>x[0]===k)[1]:names[k]}`);return 'My tree has got '+(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts.at(-1):parts[0]||'no decorations')+'.';}
+ function scene(values){const spots={star:[[36,6]],bell:[[28,37],[44,57]],bauble:[[40,28],[22,68],[48,76]],lights:[[35,42]],bow:[[46,44],[31,80]],garland:[[34,64]],candycane:[[30,53],[48,65]],tinsel:[[35,60]]};return `<div class="v3-tree-scene" role="img" aria-label="Lumi beside a Christmas tree">${Object.entries(values).flatMap(([k,n])=>Array.from({length:n},(_,i)=>{const [x,y]=spots[k][i%spots[k].length];return `<span class="v3-tree-decor v3-tree-${k}" style="left:${x+(i>=spots[k].length?(i%3-1)*9:0)}%;top:${y+(i>=spots[k].length?(i%2?8:-5):0)}%">${U.art(k)}</span>`;})).join('')}</div>`;}
+ function page(own=false){const values=counts();return U.columns(scene(own?values:goal),`${U.lumi()}<h2>${own?'My Christmas tree':'Lumi’s tree'}</h2>${B('🔊 Listen','v3-speak',`data-text="${E(line(own?values:goal))}"`,'question-button')}${own?`<div class="v3-tree-counts">${Object.entries(values).map(([k,n])=>`<div>${U.art(k)}<span>${names[k]}: ${n}</span>${B('−','tree-count',`data-key="${k}" data-delta="-1" aria-label="Remove ${k}"`)}${B('+','tree-count',`data-key="${k}" data-delta="1" aria-label="Add ${k}"`)}</div>`).join('')}</div>${U.isReader()?`<p>${line()}</p>`:''}${B('I described my tree!','own-tree-done','','primary')}`:`<div class="v3-small-deck">${U.decorationWords.map(x=>U.card(x[0],x[1],'tree-pick','',S().treePicked.includes(x[0])?'selected':'')).join('')}</div>${B('I found the decorations!','tree-find-check','','primary')}`}`);}
+ P.lumiTree=()=>page();P.myTree=()=>page(true);
+})();
