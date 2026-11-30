@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff5db"/><stop offset="1" stop-color="#eddbc0"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d4ad83"/><stop offset="1" stop-color="#ab7654"/></linearGradient>
+  <linearGradient id="window" x2="0" y2="1"><stop stop-color="#7cb4d8"/><stop offset="1" stop-color="#e0f2f8"/></linearGradient>
+  <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#75bce9"/><stop offset="1" stop-color="#31669e"/></linearGradient>
+  <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ffb7c5"/><stop offset="1" stop-color="#d9567a"/></linearGradient>
+  <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffe794"/><stop offset="1" stop-color="#edab39"/></linearGradient>
+  <linearGradient id="fur" x2=".7" y2="1"><stop stop-color="#d8a66e"/><stop offset="1" stop-color="#aa7046"/></linearGradient>
+  <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#6cbd85"/><stop offset="1" stop-color="#27805b"/></linearGradient>
+  <filter id="shadow" x="-35%" y="-35%" width="180%" height="180%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#613d2b" flood-opacity=".2"/></filter>
+  <pattern id="wallpaper" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M20 14q-10 2-7 10 9 1 7-10m5 12q10-2 7-10-9-1-7 10" fill="#f4e6cc" opacity=".55"/></pattern>
+  <pattern id="rug" width="38" height="30" patternUnits="userSpaceOnUse"><path d="M0 15h38M19 0v30" stroke="#e8a88c" stroke-width="1" opacity=".3"/></pattern>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h1200v760H0z"/>
+ <path fill="url(#wallpaper)" d="M0 0h1200v490H0z"/>
+ <path d="M0 483h1200v277H0z" fill="url(#floor)"/>
+ <path d="M0 480h1200" stroke="#9c7552" stroke-width="16"/>
+ <g stroke="#946646" stroke-width="2" opacity=".35"><path d="M0 548h1200M0 635h1200M0 731h1200M170 486L80 760M370 486l-10 274M610 486l40 274M850 486l150 274M1100 486l100 170"/></g>
+ <rect x="444" y="68" width="314" height="306" rx="106" fill="#9c7451" stroke="#856244" stroke-width="9"/>
+ <rect x="458" y="82" width="286" height="278" rx="94" fill="url(#window)"/>
+ <path d="M460 292q65-36 124 0 81-39 160 3v65H460" fill="#f7fcff"/>
+ <g fill="#8eafab"><path d="M500 190l-30 63h14l-29 49h89l-31-49h16zM686 173l-32 73h14l-31 57h98l-32-57h15z"/></g>
+ <g fill="#fff"><path d="M500 190l-23 51 23-8 23 8zM686 173l-25 58 25-10 25 10z"/><circle cx="539" cy="132" r="4"/><circle cx="664" cy="111" r="3"/><circle cx="703" cy="145" r="5"/><circle cx="587" cy="204" r="3"/><circle cx="622" cy="150" r="4"/></g>
+ <path d="M601 84v276M459 235h284" stroke="#fff0d0" stroke-width="12"/>
+ <path d="M431 357h341v22H431z" fill="#c39668" stroke="#916e4c" stroke-width="3"/>
+ <g stroke="#789062" stroke-width="18" fill="none" stroke-linecap="round"><path d="M0 48Q150 109 310 46Q600 116 890 46q160 52 310-1"/></g>
+ <g stroke="#335a45" stroke-width="3"><path d="M35 42l-5 27m49-11l-7 23m51-17l-2 25m49-26l3 24m47-29l4 26m49-41l6 25m85-12l-3 23m67-12v24m75-10v24m73-15l2 25m83-27l6 26m75-31l8 26m66-37l7 27m71-18v25m60-17l-3 24m66-24l-6 25" fill="none"/></g>
+ <g fill="#ffe895" stroke="#d6ac53" stroke-width="2"><ellipse cx="30" cy="74" rx="7" ry="10"/><ellipse cx="72" cy="86" rx="7" ry="10"/><ellipse cx="121" cy="94" rx="7" ry="10"/><ellipse cx="173" cy="91" rx="7" ry="10"/><ellipse cx="223" cy="88" rx="7" ry="10"/><ellipse cx="272" cy="74" rx="7" ry="10"/><ellipse cx="353" cy="89" rx="7" ry="10"/><ellipse cx="420" cy="96" rx="7" ry="10"/><ellipse cx="495" cy="103" rx="7" ry="10"/><ellipse cx="570" cy="104" rx="7" ry="10"/><ellipse cx="657" cy="102" rx="7" ry="10"/><ellipse cx="734" cy="98" rx="7" ry="10"/><ellipse cx="799" cy="90" rx="7" ry="10"/><ellipse cx="863" cy="89" rx="7" ry="10"/><ellipse cx="923" cy="98" rx="7" ry="10"/><ellipse cx="986" cy="101" rx="7" ry="10"/></g>
+ <!-- Shelf, school bag, books and a single clearly shaped star toy. -->
+ <g filter="url(#shadow)">
+  <rect x="50" y="147" width="313" height="294" rx="12" fill="#b78359" stroke="#805d41" stroke-width="6"/>
+  <path d="M65 163h282v117H65zM65 296h282v126H65z" fill="#e7c8a0"/>
+  <path d="M51 281h312M51 427h312" stroke="#8d6547" stroke-width="13"/>
+  <g fill="#679a91" stroke="#49776f" stroke-width="3"><rect x="72" y="318" width="25" height="99" rx="4"/><rect x="102" y="308" width="30" height="109" rx="4"/></g>
+  <rect x="139" y="332" width="25" height="85" rx="4" fill="#c36c65"/><rect x="169" y="316" width="32" height="101" rx="4" fill="#e6b25c"/>
+  <path d="M245 351q-1-34 22-34t23 34" fill="none" stroke="#b48b42" stroke-width="10"/>
+  <path d="M224 344q43-16 86 0l13 73h-112z" fill="#f3cc63" stroke="#bc9446" stroke-width="4"/><path d="M235 375h64v32h-64z" fill="#e9b645" stroke="#bc9446" stroke-width="3"/>
+  <path d="M173 168l20 37 42 6-30 29 7 41-39-19-37 19 6-41-30-29 42-6z" fill="url(#gold)" stroke="#bd8735" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M166 183l-15 30-27 4" stroke="#fff5c5" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g stroke="#c99139" stroke-width="2" stroke-dasharray="2 6" fill="none"><path d="M173 176l15 35 38 5-28 27 6 29-31-17-30 17 6-30-28-27 38-5z"/></g>
+ </g>
+ <!-- Window seat and unmistakable heart cushion. -->
+ <g filter="url(#shadow)">
+  <path d="M801 278q0-33 31-33h290q28 0 28 33v171H801z" fill="#63978b" stroke="#3e7067" stroke-width="5"/>
+  <rect x="782" y="386" width="384" height="72" rx="22" fill="#8ab3a0" stroke="#4e7e6d" stroke-width="5"/>
+  <path d="M800 456v50m347-50v50" stroke="#8d664c" stroke-width="18" stroke-linecap="round"/>
+  <path d="M963 372C899 336 862 288 891 261c22-23 54-10 72 12 18-22 50-35 72-12 29 27-8 75-72 111z" fill="url(#pink)" stroke="#b94d6c" stroke-width="5"/>
+  <path d="M910 269q20-4 36 16" stroke="#ffe2e5" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M818 401h308" stroke="#d3ded0" stroke-width="3" stroke-dasharray="4 12"/>
+ </g>
+ <ellipse cx="596" cy="633" rx="497" ry="121" fill="#f3d7b8" stroke="#b87057" stroke-width="5"/>
+ <ellipse cx="596" cy="633" rx="475" ry="104" fill="url(#rug)" stroke="#ca9479" stroke-width="2"/>
+ <!-- A table and familiar stationery add context, not extra target forms. -->
+ <g stroke="#8a6848" stroke-width="6" stroke-linejoin="round"><path d="M365 396v119m147-119v95" fill="none"/><path d="M343 367h193l-12 40H335z" fill="#d1ab77"/></g>
+ <path d="M371 347l123 8" stroke="#e9b744" stroke-width="13" stroke-linecap="round"/><path d="M491 349l20 7-20 5" fill="#7c5e43"/>
+ <path d="M390 322l112 8-1 16-112-8z" fill="#88a8b7" stroke="#577987" stroke-width="2"/>
+ <g stroke="#537784" stroke-width="2"><path d="M403 325v8m14-7v8m14-7v8m14-7v8m14-7v8m14-7v8m14-7v8"/></g>
+ <!-- SQUARE book: the front cover is an actual square, not a rectangle. -->
+ <g filter="url(#shadow)">
+  <path d="M207 550h138v138H207z" fill="#e8e6d3" stroke="#325e88" stroke-width="4"/>
+  <path d="M196 538h138v138H196z" fill="url(#blue)" stroke="#2d5f8c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M207 548v115" stroke="#b1d6ec" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214 554h104v104" stroke="#75b1d6" stroke-width="2" fill="none"/>
+ </g>
+ <!-- Ordinary teddy; only its large flat green neckerchief is triangular. -->
+ <g filter="url(#shadow)" stroke="#875d3c" stroke-width="4">
+  <ellipse cx="582" cy="557" rx="74" ry="89" fill="url(#fur)"/>
+  <ellipse cx="505" cy="565" rx="28" ry="61" transform="rotate(18 505 565)" fill="url(#fur)"/>
+  <ellipse cx="660" cy="565" rx="28" ry="61" transform="rotate(-18 660 565)" fill="url(#fur)"/>
+  <ellipse cx="528" cy="644" rx="45" ry="38" fill="url(#fur)"/><ellipse cx="635" cy="644" rx="45" ry="38" fill="url(#fur)"/>
+  <ellipse cx="526" cy="646" rx="28" ry="23" fill="#e9c38e"/><ellipse cx="637" cy="646" rx="28" ry="23" fill="#e9c38e"/>
+  <circle cx="527" cy="430" r="29" fill="url(#fur)"/><circle cx="639" cy="430" r="29" fill="url(#fur)"/>
+  <circle cx="527" cy="430" r="15" fill="#e8be8b"/><circle cx="639" cy="430" r="15" fill="#e8be8b"/>
+  <ellipse cx="583" cy="468" rx="73" ry="63" fill="url(#fur)"/>
+  <ellipse cx="584" cy="488" rx="36" ry="26" fill="#edcca1" stroke="none"/>
+  <path d="M579 497q-12 7-18-3m18 3q12 7 20-3" stroke="#63472f" stroke-width="3" fill="none"/>
+  <path d="M575 477q9-7 18 0-1 12-9 13-8-2-9-13" fill="#554332" stroke="none"/>
+  <circle cx="557" cy="463" r="6" fill="#3e352a" stroke="none"/><circle cx="610" cy="463" r="6" fill="#3e352a" stroke="none"/>
+  <circle cx="555" cy="461" r="2" fill="#fff5dc" stroke="none"/><circle cx="608" cy="461" r="2" fill="#fff5dc" stroke="none"/>
+  <path d="M532 523h104l-52 91z" fill="url(#cloth)" stroke="#236e4e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M542 530h83l-41 72z" fill="none" stroke="#9ad7a3" stroke-width="2" stroke-dasharray="3 5"/>
+ </g>
+ <!-- Round ball. -->
+ <g filter="url(#shadow)">
+  <circle cx="936" cy="626" r="79" fill="#db6b63" stroke="#8d4e49" stroke-width="5"/>
+  <path d="M936 547q-76 42-76 91 34 66 76 67z" fill="#eac36c"/>
+  <path d="M936 547q74 30 77 82-27 65-77 76z" fill="#6fa5b8"/>
+  <path d="M936 547v158" stroke="#648895" stroke-width="3" fill="none"/>
+  <circle cx="936" cy="626" r="79" fill="none" stroke="#8d4e49" stroke-width="5"/>
+  <path d="M890 577q-13 10-21 30" fill="none" stroke="#fff2d1" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+ </g>
+ <!-- One small familiar present in the far right corner. -->
+ <g stroke="#8c3d42" stroke-width="4"><rect x="1080" y="499" width="77" height="71" rx="4" fill="#c85c60"/><rect x="1073" y="486" width="90" height="22" rx="3" fill="#da7e75"/><path d="M1117 486v84" stroke="#e8c275" stroke-width="15"/><path d="M1117 486q-39-26-31-6 9 14 31 6 34 7 30-9-4-15-30 9" fill="#e8c275" stroke="#af8549" stroke-width="3"/></g>
+</svg>

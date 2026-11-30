@@ -1,0 +1,71 @@
+.toy-box-intro{text-align:center;margin:28px auto 0}
+.toy-box-intro h2,.toy-match-heading h2{color:var(--red);font-size:2.2rem}
+.toy-box-button{display:flex;align-items:center;flex-direction:column;justify-content:center;max-width:500px;width:100%;margin:0 auto 24px;padding:0;background:none;border-radius:25px}
+.toy-box-art{width:100%;height:auto;overflow:visible}
+.toy-box-button>span{font-size:1.25rem;font-weight:1000;color:var(--red);margin-top:-10px}
+.toy-box-lid{transform-origin:90px 130px;transition:transform .7s cubic-bezier(.2,.7,.3,1.15)}
+.toy-box-button.opened .toy-box-lid{transform:translateY(-24px) rotate(-9deg)}
+.toy-box-button:hover:not(.opened) .toy-box-lid{transform:translateY(-5px)}
+.toy-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:850px;margin:15px auto 24px}
+.toy-learning-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;min-width:0;min-height:215px;border:2px solid #dfc9a3;background:#fff8e9;border-radius:25px;box-shadow:0 6px 0 #ebddc6}
+.newly-opened .toy-learning-card{animation:toy-out-of-box .65s cubic-bezier(.2,.8,.3,1.15) both;animation-delay:var(--toy-delay)}
+.toy-photo{width:100%;height:100%;display:block;border-radius:14px}
+.toy-learning-card .toy-photo{height:155px}
+.toy-learning-card.heard{border-color:#6a9b79}
+.toy-learning-card .en-word{font-size:1.15rem}
+.toy-heard-tick{position:absolute;right:9px;top:9px;background:#447b58;color:white;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:.95rem;font-weight:1000}
+.preposition-review{max-width:950px;margin:35px auto 20px;text-align:center;background:#f4eee0;border:1px solid #e0d3b5;border-radius:25px;padding:24px 18px}
+.preposition-review h3{color:var(--red);font-size:1.6rem;margin-bottom:10px}
+.preposition-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px auto 0}
+.preposition-cards>button{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border:1px solid #d6c8a9;border-radius:17px;padding:12px 5px;min-width:0;font-weight:900;font-size:1rem;gap:5px}
+.prep-picture{width:100%;height:100px}
+.toy-match-heading{text-align:center;margin:30px auto 20px}
+.toy-room-picture{width:100%;max-width:1100px;display:block;aspect-ratio:1672/941;height:auto;border-radius:25px;box-shadow:var(--shadow)}
+.toy-match-feedback{text-align:center;margin:22px auto;font-size:1.1rem;min-height:30px}
+.toy-match-board{position:relative;display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1.25fr);gap:70px;max-width:950px;margin:20px auto 30px}
+.toy-match-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.toy-children,.toy-sentences{display:flex;flex-direction:column;gap:18px;min-width:0;position:relative;z-index:1}
+.toy-child-card{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#fffaf0;border:2px solid #d7c8ac;border-radius:22px;min-height:176px;padding:12px;min-width:0}
+.toy-child-avatar{width:115px;height:115px}
+.toy-child-name{font-weight:1000;font-size:1.13rem;display:flex;align-items:center;gap:12px}
+.toy-child-card.selected{border-color:#43849c;box-shadow:0 0 0 4px #82afbc30;background:#edf6f5}
+.toy-child-card.matched{border-color:var(--pair-colour);background:#f3f5e9}
+.pair-check{position:absolute;right:8px;top:8px;display:grid;place-items:center;background:#4d805d;color:white;border-radius:50%;width:26px;height:26px;font-weight:1000}
+.toy-sentence-wrap{position:relative;background:#fffaf0;border:2px solid #d7c8ac;border-radius:22px;overflow:hidden;min-height:176px}
+.toy-sentence-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fffaf0;border:2px solid #d7c8ac;border-radius:22px;min-height:176px;width:100%;padding:14px;min-width:0;text-align:center}
+.toy-context-pictures{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;gap:10px}
+.toy-context-pictures .toy-photo{flex:1;min-width:0;width:100%;height:108px}
+.toy-sentence{font-size:1.08rem;font-weight:900;line-height:1.4}
+.toy-sentence-card.matched{background:#eff4e7;border-color:#6b9878}
+.toy-sentence-card.wrong{border-color:#ba5864;animation:gentle-shake .3s ease-in-out}
+.toy-sentence-wrap .toy-sentence-card{border:0;border-radius:18px;min-height:150px;padding-bottom:10px}
+.toy-sentence-wrap.matched{border-color:#6b9878}
+.toy-sentence-wrap.wrong{border-color:#ba5864;animation:gentle-shake .3s ease-in-out}
+.toy-sentence-audio{display:flex;align-items:center;justify-content:center;margin:0 auto 10px;min-height:42px;min-width:48px;border-radius:13px;background:#eee6d6;padding:8px 15px;font-weight:900}
+.toy-room-explore{position:relative}
+.toy-room-hotspot{position:absolute;transform:translate(-50%,-50%);border:2px solid transparent;background:transparent;border-radius:15px;padding:0}
+.toy-room-hotspot:hover{background:#fff9d922;border-color:#fff4b3aa}
+.toy-room-hotspot.selected{border-color:#3b8064;background:#d9ffe726}
+.toy-room-location{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:16px auto;text-align:center;font-size:1.16rem;font-weight:900}
+@keyframes toy-out-of-box{0%{opacity:0;transform:translateY(-45px) scale(.45)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:720px){
+ .toy-box-intro h2,.toy-match-heading h2{font-size:1.8rem}
+ .toy-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .toy-learning-card{padding:12px 8px;min-height:175px;border-radius:18px}
+ .toy-learning-card .toy-photo{height:115px}
+ .preposition-review{padding:22px 12px}
+ .preposition-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .prep-picture{height:83px}
+ .toy-match-board{grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr);gap:26px}
+ .toy-child-card{min-height:176px;padding:9px 4px;border-radius:17px}
+ .toy-child-avatar{width:80px;height:80px;max-width:100%}
+ .toy-child-name{font-size:1rem;gap:5px}
+ .toy-sentence-card{padding:10px 7px;min-height:176px;border-radius:17px}
+ .toy-context-pictures .toy-photo{height:84px}
+ .toy-sentence{font-size:.98rem;line-height:1.3}
+ .toy-sentence-wrap{border-radius:17px}
+ .toy-sentence-wrap .toy-sentence-card{min-height:130px}
+ .toy-room-picture{border-radius:18px}
+ .toy-room-hotspot{border-radius:10px}
+ .pair-check{width:23px;height:23px;right:3px;top:3px;font-size:.9rem}
+}

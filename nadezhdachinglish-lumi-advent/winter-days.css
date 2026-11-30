@@ -1,0 +1,118 @@
+.winter-day .day-intro{margin-bottom:22px}
+.page-tabs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px auto}
+.mode-help{text-align:center}
+.winter-shelf{grid-template-columns:repeat(5,minmax(0,1fr));margin:24px auto}
+.winter-shelf .word-card{min-width:0}
+.winter-shelf .en-word{font-size:1.1rem}
+.vocab-pair{display:flex;align-items:center;justify-content:center;width:100%;max-width:260px;margin:auto}
+.vocab-pair .illustration{width:50%!important;max-width:50%;flex:1;min-width:0}
+.count-taskbar{position:sticky;top:8px;z-index:4;display:flex;justify-content:center;align-items:center;gap:18px;max-width:950px;padding:13px 18px;margin:20px auto -9px;background:#fff8e8f5;border:2px solid #dfc58f;border-radius:20px;box-shadow:0 4px 15px #384d2820;font-size:1.12rem;font-weight:900;backdrop-filter:blur(8px)}
+.count-taskbar .task-listen{min-height:44px;min-width:44px;background:#e2ecdf;border-radius:12px;font-size:1.25rem}
+.four-activities{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four-activities .activity-tab{min-width:0;gap:7px;justify-content:center}
+.winter-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+.winter-choices .choice{min-width:0;padding:13px 8px;min-height:145px}
+.winter-choices .illustration{width:100%;height:102px}
+.winter-choices .word-label{font-size:1.04rem}
+.winter-pairs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.winter-pairs .pair-card{min-width:0;font-size:1.15rem}
+.winter-pairs .illustration{width:100%;height:95px}
+.page-bottom{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:32px 0 16px}
+.memory-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:750px;margin:28px auto}
+.memory-picture{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;border:2px solid #e6d9bf;background:#fffaf1;border-radius:20px;padding:12px;font-weight:900}
+.memory-picture .illustration{width:100%;height:94px}
+.missing-mark{display:grid;place-items:center;color:var(--red);font-size:4rem;min-height:95px}
+.counting-page{text-align:center}
+.counting-page>h2{color:var(--red);margin:12px 0}
+.count-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 14px;padding:30px;max-width:950px;margin:25px auto 0;background:radial-gradient(ellipse at center,#fff 50%,#f8f8ed);border:3px solid #527956;border-radius:30px;box-shadow:inset 0 0 0 6px #eef2df}
+.count-object{position:relative;min-width:0;aspect-ratio:1.1;background:transparent;border-radius:20px;padding:5px;transform:rotate(var(--object-turn));border:2px solid transparent;transition:background .2s,transform .2s}
+.count-object .illustration{width:100%;height:100%}
+.count-object:hover:not(:disabled){background:#eaf2ec;transform:rotate(0) scale(1.07)}
+.count-object.counted{background:#e5f2e5;border-color:#83ad8b}
+.count-object.counted .illustration{opacity:.55}
+.count-object.wrong{animation:gentle-shake .35s ease-in-out;border-color:#be4c54}
+.count-tick{position:absolute;right:5px;top:3px;display:grid;place-items:center;width:28px;height:28px;background:#287750;color:#fff;border-radius:50%;font-weight:1000;font-size:1.05rem;transform:rotate(calc(-1 * var(--object-turn)));animation:bubble-in .25s ease-out}
+.count-targets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:950px;margin:16px auto 30px;gap:12px}
+.count-target{display:flex;flex-direction:column;align-items:center;min-width:0;gap:8px;border:2px solid #dfcfad;border-radius:20px;background:#fffaf0;padding:13px 8px;font-weight:1000;font-size:1rem}
+.count-target.selected{border-color:var(--red);background:#fff1dc;box-shadow:0 0 0 3px #a51f3015}
+.count-target.answered{border-color:#47885c}
+.count-target .illustration{height:75px;width:100%}
+.count-answer-box{border:2px solid #598060;border-radius:9px;background:white;min-width:44px;min-height:40px;display:grid;place-items:center;padding:4px;font-size:1.1rem}
+.count-question{border:1px solid #e0d2b6;border-radius:25px;max-width:950px;padding:25px;background:#fffdf7;margin:0 auto}
+.count-question h3{font-size:clamp(1.25rem,3vw,1.8rem);margin:0 0 16px}
+.tap-counter{font-size:1.3rem;font-weight:1000;color:var(--forest);margin:18px 0 5px}
+.number-answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px auto 0;max-width:690px}
+.number-answer{background:#f0f4eb;border:2px solid #bdd0bc;border-radius:13px;min-width:54px;min-height:54px;font-weight:1000;font-size:1.4rem}
+.number-answer:disabled{opacity:.4}
+.number-answer:hover:not(:disabled){background:#dcebd9;transform:translateY(-2px)}
+.number-answer.wrong{background:#fce2dc;border-color:#c8544f;animation:gentle-shake .3s ease-in-out}
+.count-result{font-weight:1000;font-size:2.8rem;color:var(--red);margin:15px 0}
+.count-summary{padding:30px 18px;background:#e7f1e4;border:1px solid #b9d6b7;border-radius:25px;margin:26px auto 0;max-width:950px}
+.count-summary h2{font-size:1.8rem;color:var(--forest)}
+.count-completion-note{margin:auto;max-width:none}
+.garden-pending{display:flex;align-items:center;gap:30px;background:#fff8e9;border:1px solid #decba3;border-radius:28px;padding:30px;margin:30px auto;max-width:850px}
+.garden-pending img{width:180px;max-width:35%;mix-blend-mode:multiply}
+.garden-pending h2{font-size:2rem;color:var(--red)}
+.garden-riddle{max-width:850px;margin:20px auto;text-align:center;background:#fffdf5;border:2px solid #dfc58f;border-radius:25px;padding:25px}
+.garden-riddle h2{color:var(--red);font-size:2.1rem}
+.riddle-text{font-size:clamp(1.15rem,2.8vw,1.55rem);font-weight:800;line-height:1.55}
+.garden-scene{position:relative;max-width:1000px;margin:25px auto;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow);cursor:pointer}
+.garden-scene>img{display:block;width:100%;height:auto;user-select:none}
+.garden-hotspot{position:absolute;background:transparent;border:3px solid transparent;border-radius:25%;padding:0;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}
+.garden-hotspot:hover:not(:disabled){background:#fff3b925;box-shadow:0 0 0 2px #fff9c77d}
+.garden-hotspot:focus-visible{outline:4px solid #f3c85d;outline-offset:4px}
+.garden-hotspot.found{border-color:#4eae74;background:#dcffe238}
+.garden-hotspot.found>span{position:absolute;right:-12px;top:-12px;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#26784f;color:white;font-size:1.15rem;font-weight:1000}
+.garden-basket{position:sticky;top:8px;z-index:5;max-width:520px;margin:18px auto 24px;background:#fff3d9;border:3px solid #b48a50;border-bottom-width:6px;border-radius:20px 20px 32px 32px;overflow:hidden;box-shadow:0 6px 0 #dbc6a4}
+.basket-title{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 3px;gap:15px;color:#77552e;font-weight:1000;font-size:1.1rem}
+.basket-title h3{font-size:1.1rem;margin:0}
+.basket-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 18px 10px}
+.basket-slot{aspect-ratio:1.6;display:grid;place-items:center;min-width:0;background:#ead1a96e;border:2px dashed #bba077;border-radius:14px;font-size:1.4rem;font-weight:1000;color:#99774d;overflow:hidden}
+.basket-slot.filled{background:#fff8e8;border-style:solid;animation:treasure-pop .45s ease-out}
+.basket-slot .illustration{width:100%;height:100%;max-height:100px}
+.basket-weave{height:16px;background:repeating-linear-gradient(0deg,transparent 0px 8px,#ac7e4440 9px 12px),repeating-linear-gradient(90deg,#d9b178 0px 16px,#c8995c 17px 22px)}
+.garden-treasure-picture{border-radius:10px}
+.garden-bird-question{text-align:center;background:#fffaf0;border:1px solid #dfcba6;padding:25px;border-radius:25px;margin:25px auto;max-width:800px}
+.present-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px auto}
+.gift-group{display:flex;align-items:center;justify-content:center;min-height:100px;width:100%}
+.gift-group .illustration{flex:1;min-width:0;width:33%;height:auto;max-height:120px}
+.garden-flying-treasure{position:fixed;pointer-events:none;z-index:10000;transform-origin:center;filter:drop-shadow(0 10px 9px #6c4a3544)}
+.garden-flying-treasure .illustration{width:100%;height:100%}
+@keyframes treasure-pop{0%{transform:scale(.8)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(max-width:720px){
+  .winter-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .winter-shelf .word-card{min-height:138px;padding:11px 6px}
+  .winter-shelf .word-card .illustration{height:85px}
+  .winter-shelf .en-word{font-size:1rem;line-height:1.2}
+  .four-activities{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .four-activities .activity-tab{min-height:65px;padding:12px;font-size:.95rem}
+  .winter-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .winter-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memory-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .memory-picture{min-height:106px;padding:8px;font-size:1rem}
+  .memory-picture .illustration{height:70px}
+  .count-board{padding:17px 10px;gap:7px 4px;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:23px}
+  .count-object{padding:1px;aspect-ratio:.94;border-radius:11px;min-height:47px}
+  .count-tick{width:21px;height:21px;font-size:.88rem;right:-2px;top:-5px}
+  .count-targets{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .count-target{padding:10px 4px;font-size:.94rem;border-radius:15px;line-height:1.2}
+  .count-target .illustration{height:67px}
+  .count-question{padding:22px 12px}
+  .number-answer{min-width:48px;min-height:48px}
+  .page-tabs{gap:9px}
+  .page-tabs button{flex:1;min-width:130px;font-size:.94rem;padding:12px}
+  .garden-pending{padding:22px 16px;gap:15px;flex-direction:column;text-align:center}
+  .garden-pending img{width:140px;max-width:60%}
+  .garden-pending h2{font-size:1.65rem}
+  .garden-riddle{padding:23px 17px}
+  .garden-riddle h2{font-size:1.75rem}
+  .garden-hotspot{border-width:2px;min-width:44px;min-height:44px}
+  .basket-items{gap:8px;padding:7px 12px 9px}
+  .basket-title{padding:10px 14px 3px;font-size:1rem}
+  .basket-title h3{font-size:1.1rem}
+  .basket-slot{border-radius:12px}
+  .garden-bird-question{padding:22px 12px}
+  .present-choices{gap:8px}
+  .present-choices .choice{min-height:125px;padding:10px 5px}
+  .gift-group{min-height:90px}
+}
