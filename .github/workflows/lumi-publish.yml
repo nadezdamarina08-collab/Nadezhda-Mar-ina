@@ -1,0 +1,59 @@
+name: Publish Lumi calendar
+on:
+  push:
+    branches: [main]
+    paths: ['.lumi-upload/manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: lumi-calendar-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore the complete HTML calendar
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,io,json,shutil,zipfile
+          base=Path.cwd().resolve();upload=base/'.lumi-upload'
+          m=json.loads((upload/'manifest.json').read_text())
+          assert m['prefix']=='nadezhdachinglish-lumi-advent'
+          payload=bytearray()
+          for p in m['parts']:
+              data=(upload/p['name']).read_bytes()
+              assert len(data)==p['bytes'] and hashlib.sha256(data).hexdigest()==p['sha256']
+              payload.extend(data)
+          assert len(payload)==m['archive_bytes'] and hashlib.sha256(payload).hexdigest()==m['sha256']
+          destination=(base/m['prefix']).resolve()
+          assert destination.parent==base
+          if destination.exists():shutil.rmtree(destination)
+          destination.mkdir()
+          with zipfile.ZipFile(io.BytesIO(payload)) as z:
+              for name in z.namelist():
+                  path=(destination/name).resolve()
+                  assert path.is_relative_to(destination)
+              assert z.testzip() is None
+              z.extractall(destination)
+          (base/'.nojekyll').touch()
+          shutil.rmtree(upload)
+          print('Calendar restored:',m['files'],'files')
+          PY
+      - name: Commit calendar files without changing the existing site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- nadezhdachinglish-lumi-advent .lumi-upload .nojekyll
+          git diff --cached --quiet || git commit -m 'Publish complete Lumi HTML advent calendar'
+          git push origin HEAD:main
+      - name: Build the existing GitHub Pages site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+
