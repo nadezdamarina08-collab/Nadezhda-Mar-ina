@@ -1,5 +1,5 @@
 /* Generated with a content revision. No account or external service is used. */
-const VERSION='1227866b5b2b2d06',CACHE='lumi-offline-'+VERSION;
+const VERSION='357132568dc51ace',CACHE='lumi-offline-'+VERSION;
 const CORE=["app.js", "author-brand.css", "characters.css", "characters.js", "clothes-painter.js", "compact.css", "config.js", "early-content.js", "early-recorder.js", "finale-audio.js", "finale-days.css", "finale-days.js", "index.html", "later-art.js", "later-days.css", "later-days.js", "latest-review-tree.js", "latest-review-v3.css", "latest-review-v3.js", "lesson-review-pages.js", "lesson-review.css", "lesson-review.js", "monster-review.js", "offline.js", "playground-scene.js", "playground.css", "playground.js", "recorded-audio.js", "shapes.css", "shapes.js", "styles.css", "toys.css", "toys.js", "trial-art.js", "trials.css", "trials.js", "try-days.css", "try-days.js", "video-audit.js", "video-lessons.js", "winter-days.css", "winter-days.js", "assets/lumi-hero.png", "offline-manifest.json"];
 const root=new URL('./',self.location.href),local=p=>new URL(p,root).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE.map(p=>new Request(local(p),{cache:'reload'})));await self.skipWaiting();})()));

@@ -9,7 +9,7 @@
  const persist=()=>{try{localStorage.setItem(savedKey,JSON.stringify(saved));}catch{}};
  function finish(){saved[U.day]=true;persist();U.finish();}
  const nbutton=(label,a,data='',cls='soft-button')=>B(label,'v3-'+a,data,cls);
- const sprite=(file,i,cols=3,rows=2)=>`<span class="v3-sprite" aria-hidden="true" style="background-image:url('assets/review-v3/${file}-sheet.png');background-size:${cols*100}% ${rows*100}%;background-position:${cols===1?0:i%cols/(cols-1)*100}% ${rows===1?0:Math.floor(i/cols)/(rows-1)*100}%"></span>`;
+ const sprite=(file,i,cols=3,rows=2)=>`<span class="v3-sprite" aria-hidden="true" style="background-image:url('assets/review-v3/${file==='winter-actions'?'winter-actions-v4':file}-sheet.png');background-size:${cols*100}% ${rows*100}%;background-position:${cols===1?0:i%cols/(cols-1)*100}% ${rows===1?0:Math.floor(i/cols)/(rows-1)*100}%"></span>`;
  const oldArt=window.LUMI_REVIEW_ART;
  const decor=['bell','star','bauble','lights','bow','garland','candycane','tinsel','stockings'], home=['stockings','wreath','candle','cushion'],places=['park','shop','postoffice','cinema','stadium','bank'],party=['invitation','clock','gift','chocolate','juice','salad','cake','balloons','bell'];
  window.LUMI_REVIEW_ART=(key,opts)=>{
@@ -19,6 +19,7 @@
   if(U.day===20&&places.includes(key))return sprite('places',places.indexOf(key));
   if(U.day===22&&party.includes(key))return sprite('party-items',party.indexOf(key),3,3);
   if(U.day===21&&U.parkActions.some(x=>x[0]===key))return sprite('winter-actions',U.parkActions.findIndex(x=>x[0]===key),3,3);
+  if(U.day===27&&['skating','blizzard','walking','fire'].includes(key))return `<span class="v3-sound-word"><img src="assets/review-v3/video-stills/sounds-${key}.jpg" alt="${key==='walking'?'walking in snow':key}"></span>`;
   return oldArt?.(key,opts)||null;
  };
  const oldMoreArt=window.LUMI_MORE_ART;
@@ -39,8 +40,9 @@
  U.bases.nd.defs[24]={title:'Peppa’s Christmas',description:'Watch the cartoon. Listen and find.',award:'gift'};
  U.nav[25].splice(1,0,['storyTransport','Santa’s journey'],['reindeerWords','Meet the reindeer'],['reindeerMatch','Find the reindeer']);
  U.nav[26].splice(1,0,['watch-cocoa','Watch the recipe']);P['watch-cocoa']=()=>watch('cocoa');
- U.nav[27]=[['winterSounds','Winter sounds'],['winterFreeze','Move and freeze']];
- U.bases.nd.defs[27].description='Listen to winter sounds. Move and freeze!';
+ U.vocabulary[27]=[['skating','ice skating'],['blizzard','a blizzard'],['walking','walking in snow'],['fire','a fire']];
+ U.nav[27]=[['words','Winter sound words'],['winterSounds','Listen and find']];
+ U.bases.nd.defs[27].description='Learn the words. Listen to the winter sounds.';
  function familyPage(clothes=false){const i=target(S().page,6),role=U.family[i][0],line=(clothes?U.outfitClues:U.familyLines)[role];return U.columns(`<div class="review-gallery">${order('family-cards',6).map(j=>{const[k,n]=U.family[j];return `<button class="review-card ${S().picked===k?(S().correct?'correct':'wrong'):''}" data-action="rv-family-answer" data-role="${k}">${U.art('family-'+k)}${U.isReader()?`<span>${n}</span>`:''}</button>`;}).join('')}</div>`,`${U.lumi()}<p>${S().index+1} / 6</p>${soundButton(line)}${U.isReader()?`<p>${E(line)}</p>`:''}${U.nextButton()}`);}
  P.family=()=>familyPage();P.clothes=()=>familyPage(true);
  const oldOutfits=P.outfits;
@@ -59,8 +61,7 @@
  const soundRounds=A.day27.rounds;
  function soundPicture(label){if(label==='walking in snow')return '<span class="v3-sound-emoji" aria-hidden="true">🥾❄️</span>';const keys={'ice skating':'skating',fox:'lumi',shoveling:'snowman','frozen river':'snowy',owl:'bird',blizzard:'windy','polar bear':'polarbear','snow falling':'snowflake',fire:'fireplace',penguin:'penguin',snowball:'snowball'};return U.art(keys[label]||label);}
  const soundChoices=q=>q.choices.map(k=>nbutton(soundPicture(k)+(U.isReader()?`<span>${k}</span>`:''),'sound-answer',`data-key="${k}" aria-label="${k}"`,'review-card')).join('');
- P.winterSounds=()=>{const t=T(),q=soundRounds[Math.min(t.round,3)],done=t.round===4;return U.columns(video('sounds'),`${U.lumi()}<h2>What can you hear?</h2><p id="v3-sound-count">${done?'4 / 4':t.round+1+' / 4'}</p><div id="v3-sound-options" class="v3-ticket-options" ${!t.locked?'hidden':''}>${soundChoices(q)}</div><p id="v3-sound-status" role="status">${done?'All four sounds found!':t.locked?'Choose a picture.':'Listen…'}</p>${nbutton('Hear the sound again','sound-replay',done?'disabled':'')}${done?B('Move and freeze','page','data-page="winterFreeze"','primary'):''}`);};
- P.winterFreeze=()=>U.columns(video('freeze'),`${U.lumi()}<h2>Move and freeze!</h2><p>Move with the music. Stop when you hear “Freeze!”</p><p id="v3-freeze-count">${T().freeze} / 3 freezes</p>${nbutton('I froze!','froze',T().freeze===3?'disabled':'','primary')}${T().freeze===3?'<p>Great freezing!</p>':''}`);
+ P.winterSounds=()=>{const t=T(),q=soundRounds[Math.min(t.round,3)],done=t.round===4;return U.columns(video('sounds'),`${U.lumi()}<h2>What can you hear?</h2><p id="v3-sound-count">${done?'4 / 4':t.round+1+' / 4'}</p><div id="v3-sound-options" class="v3-ticket-options" ${!t.locked?'hidden':''}>${soundChoices(q)}</div><p id="v3-sound-status" role="status">${done?'All four sounds found!':t.locked?'Choose a picture.':'Listen…'}</p>${nbutton('Hear the sound again','sound-replay',done?'disabled':'')}`);};
  const guests={Lumi:{art:'lumi',day:'Saturday',hour:3,snack:'cake'},Elf:{art:'elf',day:'Saturday',hour:5,snack:'juice'},Snowman:{art:'snowman',day:'Sunday',hour:4,snack:'chocolate'}};
  function invite(){const t=T(),g=guests[t.guest],line=`I’m free on ${g.day} at ${g.hour}.`;return U.columns(`<section class="v3-party-card"><h2>You’re invited!</h2>${U.art('invitation')}<p>${t.guest}</p><div class="button-row">${U.weekdays.map(k=>nbutton(k,'invite-day',`data-key="${k}"`,t.day===k?'secondary':'soft-button')).join('')}</div><div class="button-row">${Array.from({length:12},(_,i)=>nbutton((i+1)+':00','invite-hour',`data-key="${i+1}"`,t.hour===i+1?'secondary':'soft-button')).join('')}</div>${nbutton('Send my invitation','invite-send',t.day&&t.hour?'':'disabled','primary')}${t.accepted?`<p>Yes, I can! Thank you!</p><h3>A treat for ${t.guest}</h3>${soundButton('I’d like some '+g.snack+', please.')}<div class="v3-small-deck">${['cake','juice','chocolate'].map(k=>nbutton(U.art(k)+`<span>${k}</span>`,'invite-snack',`data-key="${k}"`,'review-card')).join('')}</div>`:''}</section><div class="v3-party-arrivals">${Object.keys(t.invites).map(k=>`<span>${U.art(guests[k].art)}<strong>${k} ✓</strong></span>`).join('')}</div>`,`${U.lumi()}<h2>Invite three friends</h2><p>${Object.keys(t.invites).length} / 3 guests ready</p><div class="v3-guests-column">${Object.entries(guests).map(([k,v])=>nbutton(U.art(v.art)+`<span>${k}${t.invites[k]?' ✓':''}</span>`,'invite-guest',`data-key="${k}"`,'review-card '+(t.guest===k?'selected':''))).join('')}</div>${soundButton(line)}${U.isReader()?`<p>${line}</p>`:''}`);}
  P.invite=invite;
